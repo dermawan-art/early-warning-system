@@ -269,19 +269,59 @@ td{border-color:rgba(255,255,255,.18)}
 </main>
 
 <script>
-// nama, satuan, NAB, basis, batas kuning, batas NAB, arah, teks level 1-3
+// nama, satuan, NAB, basis, batas kuning, batas merah, arah, teks level 1-3, kartu galeri, teks NAB, kuning ">", merah ">", skor min, skor maks
 // arah "max": makin tinggi makin bahaya. arah "min": makin rendah makin bahaya.
 const P = [
- ["Kebisingan","dBA","85","8 jam",80,85,"max","< 80 dBA","80 - 84,9 dBA","≥ 85 dBA"],
- ["Iklim Kerja (ISBB) - Beban Sedang (50–75%) / Ringan (75–100%)","°C","29","",27,29,"max","< 27 °C","27 - 28,9 °C","≥ 29 °C"],
- ["Pencahayaan: Halaman & Jalan Lingkungan","Lux","Min. 20","",20,30,"min","≥ 30 Lux","20 - 29 Lux","< 20 Lux"],
- ["Pencahayaan: Gudang / Ruang Penyimpanan","Lux","Min. 50","",50,75,"min","≥ 75 Lux","50 - 74 Lux","< 50 Lux"],
- ["Pencahayaan: Pekerjaan Kasar / Tidak Terus-Menerus","Lux","Min. 100","",100,150,"min","≥ 150 Lux","100 - 149 Lux","< 100 Lux"],
- ["Pencahayaan: Pekerjaan Agak Halus / Kantor Umum","Lux","Min. 300","",300,400,"min","≥ 400 Lux","300 - 399 Lux","< 300 Lux"],
- ["Debu Total (Partikulat)","mg/m³","10","",5,10,"max","< 5 mg/m³","5 - 9,9 mg/m³","≥ 10 mg/m³"],
- ["Gas Karbon Monoksida (CO)","ppm","25","",12.5,25,"max","< 12,5 ppm","12,5 - 24,9 ppm","≥ 25 ppm"],
- ["Gas Hidrogen Sulfida (H₂S)","ppm","1","TWA (STEL 5 ppm)",0.5,1,"max","< 0,5 ppm","0,5 - 0,9 ppm","≥ 1 ppm"],
- ["Getaran Seluruh Tubuh","m/det²","0,8661","8 jam",0.5,0.8661,"max","< 0,5000 m/det²","0,5000 - 0,8660 m/det²","≥ 0,8661 m/det²"]
+ ["Kebisingan (8 jam)", "dBA", "85", "8 jam", 80.0, 85.0, "max", "< 80 dBA", "80 – 84,9 dBA", "≥ 85 dBA", 0, "85 dBA (8 jam)", false, false, null, null],
+ ["Kebisingan (4 jam)", "dBA", "88", "4 jam", 83.0, 88.0, "max", "< 83 dBA", "83 – 87,9 dBA", "≥ 88 dBA", 0, "88 dBA (4 jam)", false, false, null, null],
+ ["Kebisingan (2 jam)", "dBA", "91", "2 jam", 86.0, 91.0, "max", "< 86 dBA", "86 – 90,9 dBA", "≥ 91 dBA", 0, "91 dBA (2 jam)", false, false, null, null],
+ ["Kebisingan (1 jam)", "dBA", "94", "1 jam", 89.0, 94.0, "max", "< 89 dBA", "89 – 93,9 dBA", "≥ 94 dBA", 0, "94 dBA (1 jam)", false, false, null, null],
+ ["Kebisingan (30 menit)", "dBA", "97", "30 menit", 92.0, 97.0, "max", "< 92 dBA", "92 – 96,9 dBA", "≥ 97 dBA", 0, "97 dBA (30 menit)", false, false, null, null],
+ ["Kebisingan (15 menit)", "dBA", "100", "15 menit", 95.0, 100.0, "max", "< 95 dBA", "95 – 99,9 dBA", "≥ 100 dBA", 0, "100 dBA (15 menit)", false, false, null, null],
+ ["Kebisingan (7,5 menit)", "dBA", "103", "7,5 menit", 98.0, 103.0, "max", "< 98 dBA", "98 – 102,9 dBA", "≥ 103 dBA", 0, "103 dBA (7,5 menit)", false, false, null, null],
+ ["Kebisingan (3,75 menit)", "dBA", "106", "3,75 menit", 101.0, 106.0, "max", "< 101 dBA", "101 – 105,9 dBA", "≥ 106 dBA", 0, "106 dBA (3,75 menit)", false, false, null, null],
+ ["Kebisingan (1,88 menit)", "dBA", "109", "1,88 menit", 104.0, 109.0, "max", "< 104 dBA", "104 – 108,9 dBA", "≥ 109 dBA", 0, "109 dBA (1,88 menit)", false, false, null, null],
+ ["Kebisingan (0,94 menit)", "dBA", "112", "0,94 menit", 107.0, 112.0, "max", "< 107 dBA", "107 – 111,9 dBA", "≥ 112 dBA", 0, "112 dBA (0,94 menit)", false, false, null, null],
+ ["Kebisingan (28,12 detik)", "dBA", "115", "28,12 detik", 110.0, 115.0, "max", "< 110 dBA", "110 – 114,9 dBA", "≥ 115 dBA", 0, "115 dBA (28,12 detik)", false, false, null, null],
+ ["Kebisingan (14,06 detik)", "dBA", "118", "14,06 detik", 113.0, 118.0, "max", "< 113 dBA", "113 – 117,9 dBA", "≥ 118 dBA", 0, "118 dBA (14,06 detik)", false, false, null, null],
+ ["Kebisingan (7,03 detik)", "dBA", "121", "7,03 detik", 116.0, 121.0, "max", "< 116 dBA", "116 – 120,9 dBA", "≥ 121 dBA", 0, "121 dBA (7,03 detik)", false, false, null, null],
+ ["Kebisingan (3,52 detik)", "dBA", "124", "3,52 detik", 119.0, 124.0, "max", "< 119 dBA", "119 – 123,9 dBA", "≥ 124 dBA", 0, "124 dBA (3,52 detik)", false, false, null, null],
+ ["Kebisingan (1,76 detik)", "dBA", "127", "1,76 detik", 122.0, 127.0, "max", "< 122 dBA", "122 – 126,9 dBA", "≥ 127 dBA", 0, "127 dBA (1,76 detik)", false, false, null, null],
+ ["Kebisingan (0,88 detik)", "dBA", "130", "0,88 detik", 125.0, 130.0, "max", "< 125 dBA", "125 – 129,9 dBA", "≥ 130 dBA", 0, "130 dBA (0,88 detik)", false, false, null, null],
+ ["Kebisingan (0,44 detik)", "dBA", "133", "0,44 detik", 128.0, 133.0, "max", "< 128 dBA", "128 – 132,9 dBA", "≥ 133 dBA", 0, "133 dBA (0,44 detik)", false, false, null, null],
+ ["Kebisingan (0,22 detik)", "dBA", "136", "0,22 detik", 131.0, 136.0, "max", "< 131 dBA", "131 – 135,9 dBA", "≥ 136 dBA", 0, "136 dBA (0,22 detik)", false, false, null, null],
+ ["Kebisingan (0,11 detik)", "dBA", "139", "0,11 detik", 134.0, 139.0, "max", "< 134 dBA", "134 – 138,9 dBA", "≥ 139 dBA", 0, "139 dBA (0,11 detik)", false, false, null, null],
+ ["Iklim Kerja (ISBB) - Beban Sedang (50–75%) / Ringan (75–100%)", "°C", "29", "", 27.0, 29.0, "max", "< 27°C", "27 – 28,9°C", "≥ 29°C", 1, "29°C", false, false, null, null],
+ ["Pencahayaan: Halaman & Jalan Lingkungan", "Lux", "Min. 20", "", 20.0, 30.0, "min", "≥ 30 Lux", "20 – 29 Lux", "< 20 Lux", 2, "Min. 20 Lux", false, false, null, null],
+ ["Pencahayaan: Gudang / Ruang Penyimpanan", "Lux", "Min. 50", "", 50.0, 75.0, "min", "≥ 75 Lux", "50 – 74 Lux", "< 50 Lux", 3, "Min. 50 Lux", false, false, null, null],
+ ["Pencahayaan: Pekerjaan Kasar / Tidak Terus-Menerus", "Lux", "Min. 100", "", 100.0, 150.0, "min", "≥ 150 Lux", "100 – 149 Lux", "< 100 Lux", 4, "Min. 100 Lux", false, false, null, null],
+ ["Pencahayaan: Pekerjaan Agak Halus / Kantor Umum", "Lux", "Min. 300", "", 300.0, 400.0, "min", "≥ 400 Lux", "300 – 399 Lux", "< 300 Lux", 5, "Min. 300 Lux", false, false, null, null],
+ ["Debu Total (Partikulat)", "mg/m³", "10", "", 5.0, 10.0, "max", "< 5 mg/m³", "5 – 9,9 mg/m³", "≥ 10 mg/m³", 6, "10 mg/m³", false, false, null, null],
+ ["Gas Karbon Monoksida (CO)", "ppm", "25", "", 12.5, 25.0, "max", "< 12,5 ppm", "12,5 – 24,9 ppm", "≥ 25 ppm", 7, "25 ppm", false, false, null, null],
+ ["Gas Hidrogen Sulfida (H₂S)", "ppm", "1", "TWA (STEL 5 ppm)", 0.5, 1.0, "max", "< 0,5 ppm", "0,5 – 0,9 ppm", "≥ 1 ppm", 8, "1 ppm (TWA) / 5 ppm (STEL)", false, false, null, null],
+ ["Getaran Seluruh Tubuh (8 jam)", "m/det²", "0,8661", "8 jam", 0.5, 0.8661, "max", "< 0,5000 m/det²", "0,5000 – 0,8660 m/det²", "≥ 0,8661 m/det²", 9, "0,8661 m/det² (8 jam)", false, false, null, null],
+ ["Getaran Seluruh Tubuh (4 jam)", "m/det²", "1,2249", "4 jam", 0.7071, 1.2249, "max", "< 0,7071 m/det²", "0,7071 – 1,2248 m/det²", "≥ 1,2249 m/det²", 9, "1,2249 m/det² (4 jam)", false, false, null, null],
+ ["Getaran Seluruh Tubuh (2 jam)", "m/det²", "1,7322", "2 jam", 1.0, 1.7322, "max", "< 1,0000 m/det²", "1,0000 – 1,7321 m/det²", "≥ 1,7322 m/det²", 9, "1,7322 m/det² (2 jam)", false, false, null, null],
+ ["Getaran Seluruh Tubuh (1 jam)", "m/det²", "2,4497", "1 jam", 1.4142, 2.4497, "max", "< 1,4142 m/det²", "1,4142 – 2,4496 m/det²", "≥ 2,4497 m/det²", 9, "2,4497 m/det² (1 jam)", false, false, null, null],
+ ["Getaran Seluruh Tubuh (0,5 jam)", "m/det²", "3,4644", "0,5 jam", 2.0, 3.4644, "max", "< 2,0000 m/det²", "2,0000 – 3,4643 m/det²", "≥ 3,4644 m/det²", 9, "3,4644 m/det² (0,5 jam)", false, false, null, null],
+ ["Getaran Lengan dan Tangan (6 - 8 jam)", "m/det²", "5", "6 - 8 jam", 2.5, 5.0, "max", "< 2,5 m/det²", "2,5 – 4,9 m/det²", "≥ 5 m/det²", 10, "5 m/det² (6 - 8 jam)", false, false, null, null],
+ ["Getaran Lengan dan Tangan (4 - 6 jam)", "m/det²", "6", "4 - 6 jam", 3.0, 6.0, "max", "< 3,0 m/det²", "3,0 – 5,9 m/det²", "≥ 6 m/det²", 10, "6 m/det² (4 - 6 jam)", false, false, null, null],
+ ["Getaran Lengan dan Tangan (2 - 4 jam)", "m/det²", "7", "2 - 4 jam", 3.5, 7.0, "max", "< 3,5 m/det²", "3,5 – 6,9 m/det²", "≥ 7 m/det²", 10, "7 m/det² (2 - 4 jam)", false, false, null, null],
+ ["Getaran Lengan dan Tangan (1 - 2 jam)", "m/det²", "10", "1 - 2 jam", 5.0, 10.0, "max", "< 5,0 m/det²", "5,0 – 9,9 m/det²", "≥ 10 m/det²", 10, "10 m/det² (1 - 2 jam)", false, false, null, null],
+ ["Getaran Lengan dan Tangan (0,5 - 1 jam)", "m/det²", "14", "0,5 - 1 jam", 7.0, 14.0, "max", "< 7,0 m/det²", "7,0 – 13,9 m/det²", "≥ 14 m/det²", 10, "14 m/det² (0,5 - 1 jam)", false, false, null, null],
+ ["Getaran Lengan dan Tangan (< 0,5 jam)", "m/det²", "20", "< 0,5 jam", 10.0, 20.0, "max", "< 10,0 m/det²", "10,0 – 19,9 m/det²", "≥ 20 m/det²", 10, "20 m/det² (< 0,5 jam)", false, false, null, null],
+ ["Ergonomi: Postur Tubuh (Metode REBA)", "Skor", "7", "", 4, 8, "max", "Skor 1 – 3 (Risiko Rendah)", "Skor 4 – 7 (Risiko Sedang)", "Skor 8 – 15 (Risiko Tinggi / Sangat Tinggi)", 11, "Maks. Skor 7 (Perlu Tindakan Segera)", false, false, 1, 15],
+ ["Ergonomi: Postur Ekstremitas Atas (Metode RULA)", "Skor", "4", "", 3, 5, "max", "Skor 1 – 2 (Risiko Rendah)", "Skor 3 – 4 (Risiko Sedang)", "Skor 5 – 7 (Risiko Tinggi)", 12, "Maks. Skor 4 (Perlu Investigasi/Perubahan)", false, false, 1, 7],
+ ["Ergonomi: Keluhan Otot Rangka (GOTRAK / NBM)", "Skor", "49", "", 50, 71, "max", "Skor 28 – 49 (Rendah)", "Skor 50 – 70 (Sedang)", "Skor 71 – 112 (Tinggi / Sangat Tinggi)", 13, "Maks. Skor 49 (Tingkat Risiko Rendah)", false, false, 28, 112],
+ ["Ergonomi: Angkat Angkut Manual (RWL / Lifting Index)", "Indeks (LI)", "≤ 1,0", "", 0.8, 1.0, "max", "LI < 0,8", "LI 0,8 – 1,0", "LI > 1,0", 14, "LI ≤ 1,0", false, true, null, null],
+ ["Ergonomi: Area Perkantoran / Komputer (Metode ROSA)", "Skor", "4", "", 3, 5, "max", "Skor 1 – 2 (Risiko Rendah / Aman)", "Skor 3 – 4 (Risiko Sedang / Perlu Perbaikan Segera)", "Skor ≥ 5 (Risiko Tinggi / Perlu Tindakan & Investigasi Segera)", 15, "Maks. Skor 4 (Batas Aman)", false, false, 1, null],
+ ["Psikologi: Survei Diagnosis Stres Kerja (SDS)", "Skor / Kategori", "18", "", 9, 18, "max", "Skor ≤ 9 (Stres Ringan)", "Skor 10 – 18 (Stres Sedang)", "Skor > 18 (Stres Berat)", 16, "Maks. Skor 18 / Kategori Sedang (Permenaker 5/2018)", true, true, null, null],
+ ["Radiasi Sinar Ultra Ungu (UV) (Pajanan 8 jam)", "mW/cm²", "0,0001", "8 jam", 5e-05, 0.0001, "max", "< 0,00005 mW/cm²", "0,00005 – 0,00009 mW/cm²", "≥ 0,0001 mW/cm²", 17, "0,0001 mW/cm² (0,1 µW/cm²)", false, false, null, null],
+ ["Radiasi Sinar Ultra Ungu (UV) (Pajanan 1 menit)", "mW/cm²", "0,05", "1 menit", 0.025, 0.05, "max", "< 0,025 mW/cm²", "0,025 – 0,049 mW/cm²", "≥ 0,05 mW/cm²", 17, "0,05 mW/cm² (50 µW/cm²)", false, false, null, null],
+ ["Radiasi Frekuensi Radio / Gelombang Mikro (100 MHz – 300 MHz)", "mW/cm²", "10", "6 menit", 5.0, 10.0, "max", "< 5 mW/cm²", "5 – 9,9 mW/cm²", "≥ 10 mW/cm²", 18, "10 mW/cm² (6 menit)", false, false, null, null],
+ ["Radiasi Frekuensi Radio / Gelombang Mikro (3 GHz – 300 GHz)", "mW/cm²", "100", "6 menit", 50.0, 100.0, "max", "< 50 mW/cm²", "50 – 99,9 mW/cm²", "≥ 100 mW/cm²", 18, "100 mW/cm² (6 menit)", false, false, null, null],
+ ["Medan Magnet Statis (Seluruh Tubuh - Area Kerja Umum)", "Tesla (T)", "2", "Ceiling", 1.0, 2.0, "max", "< 1 T", "1 – 1,9 T", "≥ 2 T", 19, "2 T (Ceiling)", false, false, null, null],
+ ["Medan Magnet Statis (Pengguna Alat Medis Elektronik)", "miliTesla (mT)", "0,5", "Ceiling", 0.25, 0.5, "max", "< 0,25 mT", "0,25 – 0,49 mT", "≥ 0,5 mT", 19, "0,5 mT (Ceiling)", false, false, null, null]
 ];
 const LABEL = {green:"Aman", yellow:"Peringatan Dini", red:"Bahaya / Stop Work", empty:"Isi hasil dulu"};
 const COLS = ["ID","Tanggal","Area / Lokasi","Spesifikasi","No Unit","Departemen","Area","Parameter","Hasil","Satuan","NAB","Satuan NAB","Metode / Alat","Durasi / Basis","Keterangan","Kategori"];
@@ -292,8 +332,10 @@ function kategori(p, v){
   if (v === "" || isNaN(v) || Number(v) < 0) return "empty";
   v = Number(v);
   const [kuning, batas, arah] = [p[4], p[5], p[6]];
-  if (arah === "max") return v >= batas ? "red" : v >= kuning ? "yellow" : "green";
-  return v < kuning ? "red" : v < batas ? "yellow" : "green";
+  if ((p[14] !== null && v < p[14]) || (p[15] !== null && v > p[15])) return "empty";
+  if (arah === "min") return v < kuning ? "red" : v < batas ? "yellow" : "green";
+  if (p[13] ? v > batas : v >= batas) return "red";
+  return (p[12] ? v > kuning : v >= kuning) ? "yellow" : "green";
 }
 
 let log = [];
@@ -379,7 +421,7 @@ const nomorBaru = () => "Otomatis";
 function cek(){
   const k = kategori(P[$("parameter").value], $("hasil").value);
   $("badge").className = "badge " + k;
-  $("badge").textContent = LABEL[k];
+  $("badge").textContent = k === "empty" && $("hasil").value !== "" ? "Di luar rentang skor" : LABEL[k];
 }
 
 function pilih(){
@@ -508,9 +550,11 @@ function tampilDash(){
   });
 
   isiTabel("dStatus", [["GREEN", g], ["YELLOW", y], ["RED", m]]);
-  const perParam = P.map(p => {
-    const d = log.filter(r => r.row[7] === p[0]);
-    return [p[0], d.length, d.filter(r => r.k === "red").length];
+  // hanya parameter yang sudah punya data
+  const urut = n => { const i = P.findIndex(p => p[0] === n); return i < 0 ? P.length : i; };
+  const perParam = [...new Set(log.map(r => r.row[7]))].sort((a, b) => urut(a) - urut(b)).map(n => {
+    const d = log.filter(r => r.row[7] === n);
+    return [n, d.length, d.filter(r => r.k === "red").length];
   });
   isiTabel("dParam", perParam);
 
@@ -575,6 +619,7 @@ $("logForm").onsubmit = async e => {
   e.preventDefault();
   const p = P[$("parameter").value];
   const k = kategori(p, $("hasil").value);
+  if (k === "empty") return alert("Hasil tidak valid untuk parameter ini.");
   const v = id => $(id).value.trim();
   const entri = {k, row: [v("id"), v("tanggal"), v("lokasi"), v("spesifikasi"), v("unit"), v("departemen"), v("area"), p[0],
     v("hasil"), v("satuan"), v("nab"), v("satuanNab"), v("metode"), v("durasi"), v("keterangan"), LABEL[k]]};
@@ -619,24 +664,27 @@ $("exportAction").onclick = () => {
 };
 PAGES.forEach(n => $("tab" + n).onclick = () => slide(n));
 $("menu").onclick = () => $("tabs").classList.toggle("open");
-const FOTO = ["img/kartu-01.svg", "img/kartu-02.svg", "img/kartu-03.svg", "img/kartu-04.svg", "img/kartu-05.svg", "img/kartu-06.svg", "img/kartu-07.svg", "img/kartu-08.svg", "img/kartu-09.svg", "img/kartu-10.svg"];
-P.forEach((p, i) => {
+const KARTU = [["Kebisingan", "img/kartu-01.svg"], ["Iklim Kerja (ISBB) - Beban Sedang (50–75%) / Ringan (75–100%)", "img/kartu-02.svg"], ["Pencahayaan: Halaman & Jalan Lingkungan", "img/kartu-03.svg"], ["Pencahayaan: Gudang / Ruang Penyimpanan", "img/kartu-04.svg"], ["Pencahayaan: Pekerjaan Kasar / Tidak Terus-Menerus", "img/kartu-05.svg"], ["Pencahayaan: Pekerjaan Agak Halus / Kantor Umum", "img/kartu-06.svg"], ["Debu Total (Partikulat)", "img/kartu-07.svg"], ["Gas Karbon Monoksida (CO)", "img/kartu-08.svg"], ["Gas Hidrogen Sulfida (H₂S)", "img/kartu-09.svg"], ["Getaran Seluruh Tubuh", "img/kartu-10.svg"], ["Getaran Lengan dan Tangan", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzI3NTg0ZiIvPjxwYXRoIGQ9Ik0xMjAgODBoOTB2NDBoLTkwek0yMTAgOTBoNjBsMjAgMjBoLTgwek0xNDAgMTIwbC0xNSA3NWgzNWwxOC03NXoiIGZpbGw9IiNmNWIzMDEiLz48cGF0aCBkPSJNMjkwIDExMGg2MCIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTgwIDc1IDk1IDk1IDgwIDExNSA5NSAxMzVNNTUgNzUgNzAgOTUgNTUgMTE1IDcwIDEzNSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSIxNDUiIGN5PSIxNTAiIHI9IjI0IiBmaWxsPSIjZThiNDhhIi8+PC9zdmc+"], ["Ergonomi: Postur Tubuh (Metode REBA)", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzRhM2I2MyIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTEwIDg1IDE0NSAxMzUgMTI1IDE5NU0xMjUgMTk1IDE2NSAyMDBNMTQ1IDEzNSAxOTUgMTIwTTEyNSAxOTUgMTA1IDIwNSIvPjwvZz48Y2lyY2xlIGN4PSIxMDIiIGN5PSI1NSIgcj0iMjIiIGZpbGw9IiNmNWIzMDEiLz48cmVjdCB4PSIxOTAiIHk9IjEwNSIgd2lkdGg9IjU1IiBoZWlnaHQ9IjQ1IiBmaWxsPSIjYzk5YTViIi8+PHJlY3QgeD0iMjY1IiB5PSI2MCIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNmNWIzMDEiLz48dGV4dCB4PSIzMTciIHk9IjEwNyIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzExMSI+UkVCQTwvdGV4dD48L3N2Zz4="], ["Ergonomi: Postur Ekstremitas Atas (Metode RULA)", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzNiNGY3MyIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTEwIDg1IDE0NSAxMzUgMTI1IDE5NU0xMjUgMTk1IDE2NSAyMDBNMTQ1IDEzNSAxOTUgMTIwTTEyNSAxOTUgMTA1IDIwNSIvPjwvZz48Y2lyY2xlIGN4PSIxMDIiIGN5PSI1NSIgcj0iMjIiIGZpbGw9IiNmNWIzMDEiLz48cmVjdCB4PSIxOTAiIHk9IjEwNSIgd2lkdGg9IjU1IiBoZWlnaHQ9IjQ1IiBmaWxsPSIjYzk5YTViIi8+PHJlY3QgeD0iMjY1IiB5PSI2MCIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNmNWIzMDEiLz48dGV4dCB4PSIzMTciIHk9IjEwNyIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzExMSI+UlVMQTwvdGV4dD48L3N2Zz4="], ["Ergonomi: Keluhan Otot Rangka (GOTRAK / NBM)", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzViNGEzYSIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTEwIDg1IDE0NSAxMzUgMTI1IDE5NU0xMjUgMTk1IDE2NSAyMDBNMTQ1IDEzNSAxOTUgMTIwTTEyNSAxOTUgMTA1IDIwNSIvPjwvZz48Y2lyY2xlIGN4PSIxMDIiIGN5PSI1NSIgcj0iMjIiIGZpbGw9IiNmNWIzMDEiLz48cmVjdCB4PSIxOTAiIHk9IjEwNSIgd2lkdGg9IjU1IiBoZWlnaHQ9IjQ1IiBmaWxsPSIjYzk5YTViIi8+PHJlY3QgeD0iMjY1IiB5PSI2MCIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNmNWIzMDEiLz48dGV4dCB4PSIzMTciIHk9IjEwNyIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzExMSI+TkJNPC90ZXh0Pjwvc3ZnPg=="], ["Ergonomi: Angkat Angkut Manual (RWL / Lifting Index)", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzJmNWE1YSIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTEwIDg1IDE0NSAxMzUgMTI1IDE5NU0xMjUgMTk1IDE2NSAyMDBNMTQ1IDEzNSAxOTUgMTIwTTEyNSAxOTUgMTA1IDIwNSIvPjwvZz48Y2lyY2xlIGN4PSIxMDIiIGN5PSI1NSIgcj0iMjIiIGZpbGw9IiNmNWIzMDEiLz48cmVjdCB4PSIxOTAiIHk9IjEwNSIgd2lkdGg9IjU1IiBoZWlnaHQ9IjQ1IiBmaWxsPSIjYzk5YTViIi8+PHJlY3QgeD0iMjY1IiB5PSI2MCIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNmNWIzMDEiLz48dGV4dCB4PSIzMTciIHk9IjEwNyIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzExMSI+TEk8L3RleHQ+PC9zdmc+"], ["Ergonomi: Area Perkantoran / Komputer (Metode ROSA)", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzRmM2Y0YSIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTEwIDg1IDE0NSAxMzUgMTI1IDE5NU0xMjUgMTk1IDE2NSAyMDBNMTQ1IDEzNSAxOTUgMTIwTTEyNSAxOTUgMTA1IDIwNSIvPjwvZz48Y2lyY2xlIGN4PSIxMDIiIGN5PSI1NSIgcj0iMjIiIGZpbGw9IiNmNWIzMDEiLz48cmVjdCB4PSIxOTAiIHk9IjEwNSIgd2lkdGg9IjU1IiBoZWlnaHQ9IjQ1IiBmaWxsPSIjYzk5YTViIi8+PHJlY3QgeD0iMjY1IiB5PSI2MCIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNmNWIzMDEiLz48dGV4dCB4PSIzMTciIHk9IjEwNyIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzExMSI+Uk9TQTwvdGV4dD48L3N2Zz4="], ["Psikologi: Survei Diagnosis Stres Kerja (SDS)", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzJmNGE2YiIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNzIiIGZpbGw9IiNmNWIzMDEiLz48Y2lyY2xlIGN4PSIxNzUiIGN5PSI4MiIgcj0iOSIgZmlsbD0iIzExMSIvPjxjaXJjbGUgY3g9IjIyNSIgY3k9IjgyIiByPSI5IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTE2NSAxMzVRMjAwIDEwOCAyMzUgMTM1IiBzdHJva2U9IiMxMTEiIHN0cm9rZS13aWR0aD0iOSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg=="], ["Radiasi Sinar Ultra Ungu (UV)", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzNmMzM1NyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNDQiIGZpbGw9IiNmN2M5NDgiLz48cGF0aCBkPSJNMjAwIDMwdi0xOE0yMDAgMTcwdjE4TTEzMCAxMDBoLTMwTTI3MCAxMDBoMzBNMTUwIDUwbC0yMC0yME0yNTAgNTBsMjAtMjBNMTUwIDE1MGwtMjAgMjBNMjUwIDE1MGwyMCAyMCIgc3Ryb2tlPSIjZjdjOTQ4IiBzdHJva2Utd2lkdGg9IjEwIi8+PHRleHQgeD0iMjAwIiB5PSIxMTIiIGZvbnQtc2l6ZT0iMzQiIGZpbGw9IiMxMTEiPlVWPC90ZXh0Pjwvc3ZnPg=="], ["Radiasi Frekuensi Radio / Gelombang Mikro", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzFmNGU1ZiIvPjxwYXRoIGQ9Ik0yMDAgOTAgMTY1IDE5NWg3MHoiIGZpbGw9IiNjYmQ1ZTEiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSI4MCIgcj0iMTQiIGZpbGw9IiNmNWIzMDEiLz48cGF0aCBkPSJNMTY1IDQ1UTEzNSA4MCAxNjUgMTE1TTIzNSA0NVEyNjUgODAgMjM1IDExNU0xMzUgMjVRODUgODAgMTM1IDEzNU0yNjUgMjVRMzE1IDgwIDI2NSAxMzUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWxsPSJub25lIi8+PC9zdmc+"], ["Medan Magnet Statis", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzI0NDM1ZiIvPjxwYXRoIGQ9Ik0xMzAgNDB2NzVhNzAgNzAgMCAwIDAgMTQwIDBWNDBoLTQwdjc1YTMwIDMwIDAgMCAxLTYwIDBWNDB6IiBmaWxsPSIjZDk0YTM4Ii8+PHBhdGggZD0iTTEzMCA0MGg0MHYyOGgtNDB6TTIzMCA0MGg0MHYyOGgtNDB6IiBmaWxsPSIjY2JkNWUxIi8+PC9zdmc+"]];
+KARTU.forEach(([nama, gambar], n) => {
+  const anggota = P.map((p, i) => i).filter(i => P[i][10] === n);
   const b = document.createElement("button");
   b.type = "button";
   b.className = "ruby";
   const foto = document.createElement("img");
-  foto.src = FOTO[i];
+  foto.src = gambar;
   foto.alt = "";
   const cap = document.createElement("span"), judul = document.createElement("b"), ket = document.createElement("small");
   cap.className = "cap";
-  judul.textContent = p[0];
-  ket.textContent = "NAB: " + p[2] + " " + p[1];
+  judul.textContent = nama;
+  ket.textContent = anggota.length > 1 ? anggota.length + " pilihan" : "NAB: " + P[anggota[0]][11];
   cap.append(judul, ket);
   b.append(foto, cap);
-  b.onclick = () => { $("parameter").value = i; $("parameter").onchange(); slide("Form"); };
+  b.onclick = () => { $("parameter").value = anggota[0]; $("parameter").onchange(); slide("Form"); };
   $("gallery").appendChild(b);
+});
+P.forEach(p => {
   const tr = $("nabBody").insertRow();
-  [p[0], p[2] + " " + p[1], p[7], p[8], p[9]].forEach(v => tr.insertCell().textContent = v);
+  [p[0], p[11], p[7], p[8], p[9]].forEach(v => tr.insertCell().textContent = v);
 });
 ACT_COLS.forEach(c => {
   const th = document.createElement("th");
